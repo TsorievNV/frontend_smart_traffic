@@ -1,5 +1,9 @@
 services:
   frontend:
     build: .
+    environment:
+      VITE_API_TARGET: "${VITE_API_TARGET:-http://host.docker.internal:8000}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "3000:3000"

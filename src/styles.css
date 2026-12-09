@@ -495,6 +495,21 @@ button.tab { border: 0; background: transparent; font-family: inherit; }
 .overlay { pointer-events: none; }
 .overlay-right { pointer-events: auto; }
 
+.catalogue-pagination {
+    justify-content: center;
+    margin: 16px 0 0;
+    --bs-pagination-bg: var(--surface-2);
+    --bs-pagination-color: var(--text);
+    --bs-pagination-border-color: var(--surface-3);
+    --bs-pagination-hover-bg: var(--surface-3);
+    --bs-pagination-hover-color: var(--text);
+    --bs-pagination-active-bg: #CF9D3D;
+    --bs-pagination-active-border-color: #CF9D3D;
+    --bs-pagination-active-color: #080E18;
+    --bs-pagination-disabled-bg: var(--surface-2);
+    --bs-pagination-disabled-border-color: var(--surface-3);
+}
+
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* Формы используют оформление исходной страницы добавления. */
@@ -644,3 +659,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .add-page .btn-apply { --bs-btn-disabled-bg: #CF9D3D; --bs-btn-disabled-color: #080E18; --bs-btn-disabled-border-color: transparent; --bs-btn-disabled-opacity: 1; cursor: default; }
 .add-page .btn-apply:not(:disabled) { cursor: pointer; }
 .guest-form-page .btn-apply:not(:disabled) { cursor: pointer; }
+.add-page .device-characteristics .section-label,
+.add-page .device-characteristics label,
+.add-page .draft-characteristics { color: #A4ADBA; }
+.add-page .draft-media { display: block; width: 100%; max-height: 260px; object-fit: contain; border-radius: 10px; }
+.add-page .draft-media img { display: block; width: 100%; max-height: inherit; object-fit: contain; border-radius: inherit; }

@@ -5,9 +5,10 @@ import type { SmartDevice } from '../types';
 interface Props {
   device: SmartDevice;
   onNext: () => void;
+  pending?: boolean;
 }
 
-export function FeedPage({ device, onNext }: Props) {
+export function FeedPage({ device, onNext, pending }: Props) {
   return <section className="feed-page" aria-label="Лента устройств">
     <div className="video-container">
       <DeviceVideo key={device.id} device={device} />
@@ -26,7 +27,7 @@ export function FeedPage({ device, onNext }: Props) {
             <Button type="button" variant="" className="like-icon" disabled aria-label="Лайк недоступен для гостя">♥</Button>
             <span className="like-count">{device.likes_count}</span>
           </div>
-          <Button type="button" variant="" className="btn-next" title="Следующий" aria-label="Следующий" onClick={onNext}>
+          <Button type="button" variant="" className="btn-next" title="Следующий" aria-label="Следующий" onClick={onNext} disabled={pending}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l5 5-5 5" /><path d="M20 10H10a5 5 0 0 0-5 5v2" /></svg>
           </Button>
         </div>
